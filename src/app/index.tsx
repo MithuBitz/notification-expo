@@ -30,6 +30,10 @@ const Index = () => {
     await Notifications.cancelAllScheduledNotificationsAsync();
   }
 
+  async function clearAll() {
+    await Notifications.dismissAllNotificationsAsync();
+  }
+
   useEffect(() => {
     Notifications.addNotificationResponseReceivedListener((response) => {
       const data = response.notification.request.content.data;
@@ -42,6 +46,7 @@ const Index = () => {
       <ThemedView style={{ padding: 40 }}>
         <Button title="Send" onPress={example12_repeat} />
         <Button title="Cancel Notification" onPress={cancelNotification} />
+        <Button title="Clear All" onPress={clearAll} />
       </ThemedView>
     </SafeAreaView>
   );
