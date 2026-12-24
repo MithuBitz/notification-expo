@@ -19,6 +19,7 @@ const index = () => {
       content: {
         title: "Welcome",
         body: "This is your first notification",
+        sound: "notification.mp3",
       },
       trigger: null,
     });
