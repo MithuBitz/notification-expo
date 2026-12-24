@@ -19,8 +19,9 @@ const Index = () => {
       content: {
         title: "Tring!",
         body: "Play default song",
-        badge: 2,
         sound: "default",
+        priority: Notifications.AndroidNotificationPriority.HIGH,
+        sticky: true,
       },
       trigger: null,
     });
