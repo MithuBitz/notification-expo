@@ -26,6 +26,10 @@ const Index = () => {
     });
   }
 
+  async function cancelNotification() {
+    await Notifications.cancelAllScheduledNotificationsAsync();
+  }
+
   useEffect(() => {
     Notifications.addNotificationResponseReceivedListener((response) => {
       const data = response.notification.request.content.data;
@@ -37,6 +41,7 @@ const Index = () => {
     <SafeAreaView style={{ flex: 1 }}>
       <ThemedView style={{ padding: 40 }}>
         <Button title="Send" onPress={example12_repeat} />
+        <Button title="Cancel Notification" onPress={cancelNotification} />
       </ThemedView>
     </SafeAreaView>
   );
