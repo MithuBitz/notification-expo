@@ -17,13 +17,10 @@ const Index = () => {
   async function expampleBasic() {
     await Notifications.scheduleNotificationAsync({
       content: {
-        title: "Tap to open profile",
-        subtitle: "From Mibotech",
-        body: "This is your first notification",
-        data: {
-          screen: "/profile",
-          userId: 11,
-        },
+        title: "Tring!",
+        body: "Play default song",
+        badge: 2,
+        sound: "default",
       },
       trigger: null,
     });
