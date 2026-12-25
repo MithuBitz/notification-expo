@@ -4,27 +4,25 @@ import React, { useEffect } from "react";
 import { Button, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldPlaySound: true,
-    shouldSetBadge: true,
-    shouldShowBanner: true,
-    shouldShowList: true,
-  }),
-});
-
 const Index = () => {
-  async function expampleBasic() {
+  // Repeat every 60 seconds
+  async function example12_repeat() {
     await Notifications.scheduleNotificationAsync({
-      content: {
-        title: "Tring!",
-        body: "Play default song",
-        sound: "default",
-        priority: Notifications.AndroidNotificationPriority.HIGH,
-        sticky: true,
+      content: { title: "Drink water", body: "Stay hydrated!" },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
+        seconds: 5,
+        repeats: true, // 🤖🍎  (🍎 requires seconds >= 60 when repeating)
       },
-      trigger: null,
     });
+  }
+
+  async function cancelNotification() {
+    await Notifications.cancelAllScheduledNotificationsAsync();
+  }
+
+  async function clearAll() {
+    await Notifications.dismissAllNotificationsAsync();
   }
 
   useEffect(() => {
@@ -37,7 +35,9 @@ const Index = () => {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <ThemedView style={{ padding: 40 }}>
-        <Button title="Send" onPress={expampleBasic} />
+        <Button title="Send" onPress={example12_repeat} />
+        <Button title="Cancel Notification" onPress={cancelNotification} />
+        <Button title="Clear All" onPress={clearAll} />
       </ThemedView>
     </SafeAreaView>
   );
